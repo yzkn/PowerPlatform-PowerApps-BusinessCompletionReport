@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{620d331a-f639-4e5c-9cb5-872370f1307d}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_id" select="1" icon="1" preview="1">
+        <row name="result" id="ya_monthlyreportid">
+          <cell name="ya_id" width="150" />
+          <cell name="ya_to" width="150" />
+          <cell name="ya_from" width="150" />
+          <cell name="ya_year" width="80" />
+          <cell name="ya_month" width="80" />
+          <cell name="ya_workername" width="120" />
+          <cell name="ya_numberofbusinessdays" width="90" />
+          <cell name="ya_sumofworkingtimeinhours" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_monthlyreport">
+          <attribute name="ya_monthlyreportid" />
+          <attribute name="ya_id" />
+          <order attribute="ya_id" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ya_to" />
+          <attribute name="ya_from" />
+          <attribute name="ya_year" />
+          <attribute name="ya_month" />
+          <attribute name="ya_workername" />
+          <attribute name="ya_numberofbusinessdays" />
+          <attribute name="ya_sumofworkingtimeinhours" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなMonthlyReports" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

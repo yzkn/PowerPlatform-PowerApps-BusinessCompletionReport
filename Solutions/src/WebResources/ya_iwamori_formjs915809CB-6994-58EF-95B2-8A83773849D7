@@ -1,0 +1,241 @@
+// 作業完了報告書のフォーム: 曜日・祝日・休憩時間・営業日数の入力を補い、稼働時間の合計を最新にする。
+var IwamoriForm = window.IwamoriForm || {};
+window.IwamoriForm = IwamoriForm;
+
+(function () {
+  "use strict";
+  const DAY_OF_WEEK = [128240006, 128240000, 128240001, 128240002, 128240003, 128240004, 128240005]; // 日曜から土曜
+  const HOLIDAY = 128240007; // 祝
+  const DEFAULT_BREAK = 60; // 分
+  const SUM = "ya_sumofworkingtimeinminutes";
+  const DAYS = "ya_numberofbusinessdays";
+
+  const pad = (number) => String(number).padStart(2, "0");
+  const toKey = (year, month, day) => `${String(year).padStart(4, "0")}-${pad(month)}-${pad(day)}`;
+  const dateKey = (date) => toKey(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  const value = (form, name) => {
+    const attribute = form.getAttribute(name);
+    return attribute ? attribute.getValue() : null;
+  };
+  const setValue = (form, name, next) => {
+    const attribute = form.getAttribute(name);
+    if (attribute && attribute.getValue() !== next) {
+      attribute.setValue(next);
+    }
+  };
+  const onChange = (form, name, handler) => {
+    const attribute = form.getAttribute(name);
+    if (attribute) {
+      attribute.addOnChange(() => handler(form));
+    }
+  };
+  const warn = (error) => console.warn("IwamoriForm:", error && error.message ? error.message : error);
+
+  // 2022/1/1、2022-01-01、2022年1月1日 の形の文字列を日付にする。日付でなければ null
+  function parseDate(text) {
+    const match = /^\s*(\d{4})\s*[/\-.年]\s*(\d{1,2})\s*[/\-.月]\s*(\d{1,2})\s*日?\s*$/.exec(text || "");
+    if (!match) {
+      return null;
+    }
+    const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    return date.getMonth() === Number(match[2]) - 1 && date.getDate() === Number(match[3]) ? date : null;
+  }
+
+  // 指定した年の祝日を { "2022-01-01": "元日" } の形の Map で返す。日付型の列が空の行は、文字列の日付を使う
+  async function getHolidays(year) {
+    const text = String(year).padStart(4, "0");
+    const filter = `statecode eq 0 and ((ya_holidaydate ge ${text}-01-01 and ya_holidaydate le ${text}-12-31) or (ya_holidaydate eq null and startswith(ya_date,'${text}')))`;
+    const result = await Xrm.WebApi.retrieveMultipleRecords("ya_holiday", `?$select=ya_date,ya_name,ya_holidaydate&$filter=${encodeURIComponent(filter)}`);
+    const holidays = new Map();
+    result.entities.forEach((row) => {
+      const parsed = row.ya_holidaydate ? null : parseDate(row.ya_date);
+      const key = row.ya_holidaydate ? row.ya_holidaydate.slice(0, 10) : parsed && dateKey(parsed);
+      if (key) {
+        holidays.set(key, row.ya_name);
+      }
+    });
+    return holidays;
+  }
+
+  // ---- DailyReport
+  async function updateDayOfWeek(form) {
+    form.ui.clearFormNotification("ya_holiday");
+    const date = value(form, "ya_date");
+    if (!date) {
+      setValue(form, "ya_dayofweek", null);
+      return;
+    }
+    setValue(form, "ya_dayofweek", DAY_OF_WEEK[date.getDay()]);
+    try {
+      const name = (await getHolidays(date.getFullYear())).get(dateKey(date));
+      const current = value(form, "ya_date");
+      if (name && current && dateKey(current) === dateKey(date)) {
+        setValue(form, "ya_dayofweek", HOLIDAY);
+        form.ui.setFormNotification(`この日は祝日 (${name}) です。`, "INFO", "ya_holiday");
+      }
+    } catch (error) {
+      warn(error);
+    }
+  }
+
+  function checkTime(form) {
+    const control = form.getControl("ya_endtime");
+    const breakControl = form.getControl("ya_breaktimeinminutes");
+    if (!control || !breakControl) {
+      return;
+    }
+    control.clearNotification("ya_time");
+    breakControl.clearNotification("ya_time");
+    const start = value(form, "ya_starttime");
+    const end = value(form, "ya_endtime");
+    if (!start || !end) {
+      return;
+    }
+    const minutes = Math.round((end - start) / 60000);
+    const rest = value(form, "ya_breaktimeinminutes");
+    if (minutes <= 0) {
+      control.setNotification("作業開始日時より後の日時を入力してください。", "ya_time");
+    } else if ((rest === null ? DEFAULT_BREAK : rest) > minutes) {
+      breakControl.setNotification("作業の開始から終了までの時間より長くなっています。空の場合は 60 分として計算されます。", "ya_time");
+    }
+  }
+
+  IwamoriForm.onLoadDaily = function (context) {
+    const form = context.getFormContext();
+    onChange(form, "ya_date", updateDayOfWeek);
+    ["ya_starttime", "ya_endtime", "ya_breaktimeinminutes"].forEach((name) => onChange(form, name, checkTime));
+    if (form.ui.getFormType() === 1) {
+      if (value(form, "ya_breaktimeinminutes") === null) {
+        setValue(form, "ya_breaktimeinminutes", DEFAULT_BREAK);
+      }
+      if (value(form, "ya_date")) {
+        updateDayOfWeek(form);
+      }
+    }
+  };
+
+  // ---- Holiday
+  IwamoriForm.onLoadHoliday = function (context) {
+    const form = context.getFormContext();
+    const checkText = () => {
+      const control = form.getControl("ya_date");
+      const text = value(form, "ya_date");
+      const date = parseDate(text);
+      if (control) {
+        control.clearNotification("ya_date");
+        if (text && !date) {
+          control.setNotification("日付を 2022/01/01 の形で入力してください。", "ya_date");
+        }
+      }
+      return date;
+    };
+    onChange(form, "ya_holidaydate", () => {
+      const date = value(form, "ya_holidaydate");
+      if (date) {
+        setValue(form, "ya_date", dateKey(date).replace(/-/g, "/"));
+        checkText();
+      }
+    });
+    onChange(form, "ya_date", () => {
+      const date = checkText();
+      const current = value(form, "ya_holidaydate");
+      if (date && (!current || dateKey(current) !== dateKey(date))) {
+        setValue(form, "ya_holidaydate", date);
+      }
+    });
+  };
+
+  // ---- MonthlyReport
+  async function countBusinessDays(year, month) {
+    const holidays = await getHolidays(year);
+    const last = new Date(year, month, 0).getDate();
+    let count = 0;
+    for (let day = 1; day <= last; day += 1) {
+      const week = new Date(year, month - 1, day).getDay();
+      if (week !== 0 && week !== 6 && !holidays.has(toKey(year, month, day))) {
+        count += 1;
+      }
+    }
+    return { count, registered: holidays.size > 0 };
+  }
+
+  // force が false のときは値を変えず、計算した日数と違えば知らせる（開いただけの月報を「未保存」にしないため）
+  async function updateBusinessDays(form, force) {
+    const control = form.getControl(DAYS);
+    const year = value(form, "ya_year");
+    const month = value(form, "ya_month");
+    form.ui.clearFormNotification("ya_holidays");
+    if (control) {
+      control.clearNotification("ya_days");
+    }
+    if (!control || !year || year < 1900 || !month || month < 1 || month > 12) {
+      return;
+    }
+    try {
+      const result = await countBusinessDays(year, month);
+      if (value(form, "ya_year") !== year || value(form, "ya_month") !== month) {
+        return; // 待っている間に年か月が変わった
+      }
+      if (!result.registered) {
+        form.ui.setFormNotification(`${year} 年の祝日が Holiday に登録されていません。営業日数は、土曜日と日曜日だけを除いて計算されます。`, "WARNING", "ya_holidays");
+      }
+      const current = value(form, DAYS);
+      if (force) {
+        setValue(form, DAYS, result.count);
+      } else if (current !== result.count) {
+        control.addNotification({
+          messages: [`土曜日、日曜日、祝日を除くと ${result.count} 日です。`],
+          notificationLevel: "RECOMMENDATION",
+          uniqueId: "ya_days",
+          actions: [{ message: `${result.count} 日に変更する`, actions: [() => { setValue(form, DAYS, result.count); control.clearNotification("ya_days"); }] }]
+        });
+      }
+    } catch (error) {
+      warn(error);
+      form.ui.setFormNotification("祝日を読み込めなかったため、営業日数を計算できませんでした。", "WARNING", "ya_holidays");
+    }
+  }
+
+  // ロールアップ列は定期的にしか計算されないため、フォームを開いたときと日報の一覧が変わったときに計算する
+  let calculating = false;
+  async function updateSum(form) {
+    const id = form.data.entity.getId();
+    if (!id || calculating) {
+      return;
+    }
+    calculating = true;
+    try {
+      const response = await Xrm.WebApi.online.execute({
+        Target: { entityType: "ya_monthlyreport", id: id.replace(/[{}]/g, "") },
+        FieldName: SUM,
+        getMetadata: () => ({
+          boundParameter: null,
+          operationType: 1,
+          operationName: "CalculateRollupField",
+          parameterTypes: { Target: { typeName: "mscrm.crmbaseentity", structuralProperty: 5 }, FieldName: { typeName: "Edm.String", structuralProperty: 1 } }
+        })
+      });
+      const next = (await response.json())[SUM];
+      if (next !== undefined && next !== value(form, SUM) && !form.data.entity.getIsDirty()) {
+        await form.data.refresh(false);
+      }
+    } catch (error) {
+      warn(error);
+    } finally {
+      calculating = false;
+    }
+  }
+
+  IwamoriForm.onLoadMonthly = function (context) {
+    const form = context.getFormContext();
+    ["ya_year", "ya_month"].forEach((name) => onChange(form, name, () => updateBusinessDays(form, true)));
+    onChange(form, DAYS, () => updateBusinessDays(form, false));
+    updateBusinessDays(form, form.ui.getFormType() === 1 && value(form, DAYS) === null);
+    form.data.entity.addOnPostSave(() => updateSum(form));
+    const grid = form.getControl("Subgrid_new_1");
+    if (grid && grid.addOnLoad) {
+      grid.addOnLoad(() => updateSum(form));
+    }
+    updateSum(form);
+  };
+})();

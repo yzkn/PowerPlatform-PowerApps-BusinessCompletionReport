@@ -1,0 +1,2 @@
+ya_weekday: |-
+    =If(!IsBlank(ya_date), Switch(Weekday(ya_date), 1, "日", 2, "月", 3, "火", 4, "水", 5, "木", 6, "金", 7, "土"))
