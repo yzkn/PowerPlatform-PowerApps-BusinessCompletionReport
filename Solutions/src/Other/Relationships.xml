@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_ya_dailyreport" />
+  <EntityRelationship Name="business_unit_ya_holiday" />
+  <EntityRelationship Name="business_unit_ya_monthlyreport" />
+  <EntityRelationship Name="lk_ya_dailyreport_createdby" />
+  <EntityRelationship Name="lk_ya_dailyreport_modifiedby" />
+  <EntityRelationship Name="lk_ya_holiday_createdby" />
+  <EntityRelationship Name="lk_ya_holiday_modifiedby" />
+  <EntityRelationship Name="lk_ya_monthlyreport_createdby" />
+  <EntityRelationship Name="lk_ya_monthlyreport_modifiedby" />
+  <EntityRelationship Name="owner_ya_dailyreport" />
+  <EntityRelationship Name="owner_ya_holiday" />
+  <EntityRelationship Name="owner_ya_monthlyreport" />
+  <EntityRelationship Name="team_ya_dailyreport" />
+  <EntityRelationship Name="team_ya_holiday" />
+  <EntityRelationship Name="team_ya_monthlyreport" />
+  <EntityRelationship Name="user_ya_dailyreport" />
+  <EntityRelationship Name="user_ya_holiday" />
+  <EntityRelationship Name="user_ya_monthlyreport" />
+  <EntityRelationship Name="ya_DailyReport_ya_MonthlyReport_ya_Monthl" />
+</EntityRelationships>

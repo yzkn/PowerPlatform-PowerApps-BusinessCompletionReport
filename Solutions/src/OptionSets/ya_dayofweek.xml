@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="ya_dayofweek" localizedName="曜日" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <ExternalTypeName></ExternalTypeName>
+  <displaynames>
+    <displayname description="曜日" languagecode="1041" />
+  </displaynames>
+  <options>
+    <option value="128240000" ExternalValue="" Color="#000000">
+      <labels>
+        <label description="月" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+    <option value="128240001" ExternalValue="" Color="#000000">
+      <labels>
+        <label description="火" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+    <option value="128240002" ExternalValue="" Color="#000000">
+      <labels>
+        <label description="水" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+    <option value="128240003" ExternalValue="" Color="#000000">
+      <labels>
+        <label description="木" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+    <option value="128240004" ExternalValue="" Color="#000000">
+      <labels>
+        <label description="金" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+    <option value="128240005" ExternalValue="" Color="#0000ff">
+      <labels>
+        <label description="土" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+    <option value="128240006" ExternalValue="" Color="#ff0000">
+      <labels>
+        <label description="日" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+    <option value="128240007" ExternalValue="" Color="#ff0000">
+      <labels>
+        <label description="祝" languagecode="1041" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1041" />
+      </Descriptions>
+    </option>
+  </options>
+</optionset>

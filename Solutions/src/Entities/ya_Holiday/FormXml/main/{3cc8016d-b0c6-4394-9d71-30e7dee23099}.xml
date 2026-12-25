@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{3cc8016d-b0c6-4394-9d71-30e7dee23099}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{05d78d05-6978-4e0b-b4db-21905d6fa5d7}" IsUserDefined="1">
+          <labels>
+            <label description="全般" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{1b12016e-b295-444f-a022-89159d28452b}" columns="11">
+                  <labels>
+                    <label description="全般" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0f573977-9ece-5cbc-913c-ed07524102bc}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="祝日の日付" languagecode="1041" /></labels>
+                        <control id="ya_holidaydate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_holidaydate" disabled="false" />
+                      </cell>
+                      <cell id="{4d24a845-1478-498b-a677-fd08052e30aa}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1041" />
+                        </labels>
+                        <control id="ya_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b5d2ffc4-d06c-4373-8b04-aab5a30639c4}">
+                        <labels>
+                          <label description="Date" languagecode="1041" />
+                        </labels>
+                        <control id="ya_date" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ya_date" />
+                      </cell>
+                      <cell id="{a2de2fe2-52db-56f8-8f4b-8321bfbfaace}" userspacer="true" showlabel="false" colspan="1" rowspan="1">
+                        <labels><label description="" languagecode="1041" /></labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{739fd4c2-2b50-44a9-ac43-3e210d4f4475}" visible="false">
+                        <labels>
+                          <label description="所有者" languagecode="1041" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                      <cell locklevel="0" id="{4a5394d4-6c0c-4ef7-a591-1be7c503bd30}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{e79852ea-b8fb-4db2-b391-a2373377bb3a}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{fa28f3d7-c734-4088-9fa3-5afed6ec1fee}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{d1584357-74c4-4aaf-b910-96df4bf19e93}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{6063ebf3-3107-4b07-b987-c99e92d9de78}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{2e2cddb5-8322-4161-ac70-355afc5f0a14}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{5e8b7bba-42f7-4db2-9fb4-0f2a6f2cd491}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{21735449-d63c-4034-a843-defdb30b6a92}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{1bfd6957-e143-452e-a42d-2b37a3c41abf}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <formLibraries>
+        <Library name="ya_iwamori_form.js" libraryUniqueId="{48119cb0-f01b-5535-a46c-ad3e24a5832d}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="IwamoriForm.onLoadHoliday" libraryName="ya_iwamori_form.js" handlerUniqueId="{3c6642e7-27b3-5ec7-bc05-27c2f791b882}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="情報" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="このエンティティ用のフォームです。" languagecode="1041" />
+    </Descriptions>
+  </systemform>
+</forms>
